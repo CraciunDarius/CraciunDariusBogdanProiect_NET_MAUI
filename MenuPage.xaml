@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CraciunDariusBogdanProiect2.MenuPage"
+             Title="Meniu Restaurant">
+    <Grid RowDefinitions="Auto, *" Padding="20">
+        <VerticalStackLayout Grid.Row="0" Spacing="10" Margin="0,0,0,20">
+            <Label x:Name="headerLabel" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+            
+            <Entry x:Name="itemNameEntry" Placeholder="Nume produs (ex: Pizza)" />
+            <Entry x:Name="itemPriceEntry" Placeholder="Pret (ex: 35.5)" Keyboard="Numeric" />
+            <Button x:Name="addEditMenuBtn" Text="Add" Clicked="OnAddMenuItemClicked" HorizontalOptions="Fill" />
+            <Button x:Name="cancelMenuBtn" Text="Cancel" Clicked="OnCancelMenuClicked" HorizontalOptions="Fill" IsVisible="False" />
+        </VerticalStackLayout>
+
+        <ListView Grid.Row="1" x:Name="menuListView" HasUnevenRows="True">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid Padding="10" ColumnDefinitions="*, Auto, Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" />
+                                <Label Text="{Binding Price, StringFormat='{0} RON'}" FontSize="14" TextColor="Green" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Edit" Clicked="OnEditMenuItemClicked" CommandParameter="{Binding .}" 
+                                    HorizontalOptions="Fill" />
+                            <Button Grid.Column="2" Text="Delete" Clicked="OnDeleteMenuItemClicked" CommandParameter="{Binding .}" 
+                                    HorizontalOptions="Fill" />
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</ContentPage>

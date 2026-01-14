@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CraciunDariusBogdanProiect2.OrderHistory"
+             Title="Istoric Comenzi">
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Comenzile Dvs." FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
+        
+        <ListView x:Name="ordersListView" HasUnevenRows="True">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <VerticalStackLayout Padding="12" Spacing="8" BackgroundColor="#f5f5f5" Margin="0,0,0,8">
+                            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                    <Label Text="{Binding Id, StringFormat='Comanda #{0}'}" 
+                                           FontSize="15" FontAttributes="Bold" />
+                                    <Label Text="{Binding Restaurant.Name}" 
+                                           FontSize="13" TextColor="#666" />
+                                    <Label Text="{Binding OrderDate, StringFormat='Data: {0:dd/MM/yyyy HH:mm}'}" 
+                                           FontSize="12" TextColor="#999" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding Status}" 
+                                       FontSize="11" TextColor="Green" HorizontalTextAlignment="End" VerticalOptions="Center" />
+                            </Grid>
+                            
+                            <Button Text="Delete" Clicked="OnDeleteOrderClicked" CommandParameter="{Binding .}" 
+                                    HorizontalOptions="Fill" />
+                        </VerticalStackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </VerticalStackLayout>
+</ContentPage>

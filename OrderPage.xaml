@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CraciunDariusBogdanProiect2.OrderPage"
+             Title="Plaseza Comanda">
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20" RowSpacing="12">
+        
+   
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label Text="Selecteaza Restaurant:" FontSize="14" FontAttributes="Bold" />
+            <Picker x:Name="restaurantPicker" Title="Alege restaurant..." SelectedIndexChanged="OnRestaurantSelected" />
+        </VerticalStackLayout>
+        
+      
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+            <Label Text="Produse Disponibile:" FontSize="14" FontAttributes="Bold" />
+            <ListView x:Name="menuListView" HasUnevenRows="True">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Grid Padding="10" ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="3">
+                                    <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold" />
+                                    <Label Text="{Binding Price, StringFormat='Pret: {0} RON'}" FontSize="12" TextColor="Green" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Add" Clicked="OnAddToOrderClicked" CommandParameter="{Binding .}" 
+                                        HorizontalOptions="Fill" />
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </VerticalStackLayout>
+
+      
+        <VerticalStackLayout Grid.Row="2" Spacing="12">
+            <Label Text="Articole in Comanda:" FontSize="14" FontAttributes="Bold" />
+            <ListView x:Name="orderItemsListView" HasUnevenRows="True">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Grid Padding="10" ColumnDefinitions="*, 60, Auto" ColumnSpacing="8">
+                                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding MenuItem.Name}" FontSize="12" FontAttributes="Bold" />
+                                    <Label Text="{Binding TotalPrice, StringFormat='Total: {0:F2} RON'}" FontSize="11" TextColor="Green" />
+                                </VerticalStackLayout>
+                                <Stepper Grid.Column="1" Value="{Binding Quantity, Mode=TwoWay}" 
+                                         Minimum="1" Maximum="100" Increment="1" ValueChanged="OnQuantityChanged" />
+                                <Button Grid.Column="2" Text="X" Clicked="OnRemoveFromOrderClicked" CommandParameter="{Binding .}" 
+                                        BackgroundColor="Transparent" TextColor="Red" FontSize="14" Padding="5" />
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+        
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                <Label Text="Total:" FontSize="14" FontAttributes="Bold" />
+                <Label Grid.Column="1" x:Name="totalLabel" Text="0 RON" FontSize="14" FontAttributes="Bold" TextColor="Green" HorizontalTextAlignment="End" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="Save" Clicked="OnSaveOrderClicked" 
+                        HorizontalOptions="Fill" />
+                <Button Grid.Column="1" Text="Cancel" Clicked="OnCancelOrderClicked" 
+                        HorizontalOptions="Fill" />
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
